@@ -1,2 +1,2 @@
-# For-a-new-game
-This is being held for a game in production!
+# Fishing Frenzy
+This game is a simple fishing game
