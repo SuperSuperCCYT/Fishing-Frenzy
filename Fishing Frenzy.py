@@ -53,7 +53,7 @@ def update_game():
 
 os.system(cls)
 
-print("Fishing Frenzy V1.0.0")
+print("Fishing Frenzy V1.0.1")
 print("Press any button to start")
 
 if sys.platform.startswith('win'):
