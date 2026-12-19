@@ -13,12 +13,12 @@ from pathlib import Path
 def update_game():
 	print("Checking for updates...")
 
-	url = "https://raw.githubusercontent.com/SuperSuperCCYT/For-a-new-game/main/Game.py"
+	url = "https://raw.githubusercontent.com/SuperSuperCCYT/Fishing-Frenzy/main/Fishing%20Frenzy.py"
 
 	try:
 		request = urllib.request.Request(
 			url,
-			headers={"User-Agent": "Game-Updater/1.0"}
+			headers={"User-Agent": "Fishing-Frenzy-Updater/1.0"}
 		)
 
 		with urllib.request.urlopen(request, timeout=15) as response:
@@ -51,9 +51,7 @@ def update_game():
 		print("Update failed:", error)
 		time.sleep(3)
 
-from subprocess import run
-
-run(["cmd", "/c", "cls"] if os.name == "nt" else ["clear"], check=False)
+os.system(cls)
 
 print("Fishing Frenzy V1.0.0")
 print("Press any button to start")
