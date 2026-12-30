@@ -3,14 +3,20 @@
 #Game: (name)
 
 import os
+
+os.system("cls" if os.name == "nt" else "clear")
+print("Loading...")
+
 import sys
 import time
 import shutil
+import random
 import urllib.request
 from pathlib import Path
 
 
 def update_game():
+	os.system("cls" if os.name == "nt" else "clear")
 	print("Checking for updates...")
 
 	url = "https://raw.githubusercontent.com/SuperSuperCCYT/Fishing-Frenzy/main/Fishing%20Frenzy.py"
@@ -43,27 +49,47 @@ def update_game():
 		temp.write_bytes(newest)
 		os.replace(temp, file)
 
+		os.system("cls" if os.name == "nt" else "clear")
 		print("Update installed! Restarting...")
 		time.sleep(3)
 		os.execv(sys.executable, [sys.executable] + sys.argv)
 
 	except (OSError, SyntaxError, ValueError) as error:
+		os.system("cls" if os.name == "nt" else "clear")
 		print("Update failed:", error)
 		time.sleep(3)
 
-os.system(cls)
+os.system("cls" if os.name == "nt" else "clear")
 
-print("Fishing Frenzy V1.0.1")
+print("Fishing Frenzy V1.0.2")
 print("Press any button to start")
 
 if sys.platform.startswith('win'):
 	import msvcrt
 	
-	def Game():
-			import sys
-			import os
-			
-			os.system("cls")
-			print("Waiting for fish...")
-			time.sleep(2)
+def Game():
+    total_fish = 0  # Keeps track of all fish caught
 
+    while True:
+        os.system("cls" if os.name == "nt" else "clear")
+        print(f"Total fish caught: {total_fish}")
+        print("Waiting for fish...")
+        time.sleep(2)
+		os.system("cls" if os.name == "nt" else "clear")
+		print("Fish found, press ENTER to attempt to get it!")
+		input()
+
+		chance = random.randint(1, 2)
+
+        if chance == 1:
+            total_fish += 1
+            print("You caught a fish!")
+        else:
+            print("The fish got away, you're kinda clumsy I guess")
+
+        print(f"Total fish caught: {total_fish}")
+        play_again = input("\nPress ENTER to play again, press Q to end: ")
+        if play_again.lower() == "q":
+            break
+
+Game()
