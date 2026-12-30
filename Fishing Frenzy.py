@@ -88,9 +88,13 @@ def Game():
 
         if chance == 1:
             total_fish += 1
+            os.system("cls" if os.name == "nt" else "clear")
             print("You caught a fish!")
+            time.sleep(2)
         else:
+            os.system("cls" if os.name == "nt" else "clear")
             print("The fish got away, you're kinda clumsy I guess")
+            time.sleep(2)
 
         print(f"Total fish caught: {total_fish}")
         play_again = input("\nPress ENTER to play again, press Q to end: ")
